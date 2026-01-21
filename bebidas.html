@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - DNT Burger</title>
+    <link rel="icon" href="./assets/img/favicon.icon" type="image/icon">
+    <!-- Importa o CSS Base (do projeto original) -->
+    <link rel="stylesheet" href="./style.css" type="text/css" />
+    <!-- Importa o CSS Específico da página de pedidos -->
+    <link rel="stylesheet" href="./burgers.css" type="text/css" />
+    <!-- Ícones FontAwesome para o WhatsApp e Checks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">DNT <span>•</span> Burger</a>
+            </div>
+            <nav>
+                <ul class="leftside">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="burgers.html">Burguers</a></li>
+                    <li><a href="bebidas.html" class="active">Bebidas</a></li>
+                </ul>
+                <div class="rightside">
+                    <a href="#" class="button nav-cart-btn">
+                        <i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="menu">
+                <div class="menu-icon">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cabeçalho da Página -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Monte seu Combo</h1>
+            <p>Escolha sua bebida gelada favorita.</p>
+        </div>
+    </section>
+
+    <main>
+        <form id="order-form">
+            <!-- SESSÃO 1: BEBIDAS -->
+            <section class="selection-section bg-darker">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>2. Escolha sua Bebida 🥤</h2>
+                        <span class="step-indicator">Opcional</span>
+                    </div>
+                    
+                    <div class="products-grid selection-grid" id="drinks-grid">
+                        <!-- Itens serão inseridos via JavaScript -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- SESSÃO 2: BURGERS -->
+            <section class="selection-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>1. Escolha seu Burger 🍔</h2>
+                        <span class="step-indicator">Obrigatório</span>
+                    </div>
+                    
+                    <div class="products-grid selection-grid" id="burger-grid">
+                        <!-- Itens serão inseridos via JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </form>
+    </main>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="{`https://wa.me/5591985605052?text=Quero um combo`}" id="whatsapp-float" class="whatsapp-btn-float" onclick="finalizarPedido()">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+
+    <!-- Barra de Resumo (Aparece Mobile/Desktop ao selecionar) -->
+    <div class="order-summary" id="order-summary">
+        <div class="container summary-content">
+            <div class="total-info">
+                <span>Total do Pedido:</span>
+                <strong id="total-price">R$ 0,00</strong>
+            </div>
+            <button onclick="finalizarPedido()" class="finish-btn">
+                Concluir Pedido <i class="fa-brands fa-whatsapp"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <a href="">DNT <span>•</span> Burger</a>
+            </div>
+            <div class="copyrights">Criado por <a href="https://wa.me/5591985605052?text=Quero comprar esse site">Dileno Tavares</a></div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
