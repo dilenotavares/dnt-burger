@@ -1,6 +1,13 @@
-
 {
-  "rewrites":  [
-    {"source": "/(.*)", "destination": "/"}
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/bebidas", "destination": "/bebidas.html" },
+    { "source": "/burgers", "destination": "/burgers.html" },
+    { "source": "/checkout", "destination": "/checkout.html" },
+    { "source": "/confirmation", "destination": "/confirmation.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
