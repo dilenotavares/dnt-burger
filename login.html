@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - DNT Burger</title>
-    <link rel="icon" href="./assets/img/favicon.icon" type="image/icon">
+    <link rel="icon" href="./assets/favicon.icon" type="image/icon">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
@@ -54,8 +54,8 @@
                 errorMessage.innerText = '';
                 await login(email, password);
                 
-                // Redirect logic: if they came from cart, go detailed check, else home
-                // For now, simple redirect
+                // Lógica de redirecionamento: se vieram do carrinho, vão para a verificação detalhada; caso contrário, para a página inicial.
+                // Por enquanto, um simples redirecionamento.
                 window.location.href = 'index.html';
             } catch (error) {
                 errorMessage.innerText = 'Erro ao fazer login: ' + error.message;
