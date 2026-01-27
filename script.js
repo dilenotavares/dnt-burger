@@ -75,7 +75,7 @@ function selectProduct(type, id) {
     // Se clicar no mesmo já selecionado, deseleciona (opcional, aqui vou manter a troca simples)
     if (currentOrder[type] && currentOrder[type].id === id) {
         // Lógica para desmarcar, se necessário pode deixar apenas como comentário
-        currentOrder[type] = null; 
+        currentOrder[type] = null;
         document.getElementById(`${type}-${id}`).classList.remove('selected');
     } else {
         // Remover seleção anterior visualmente da mesma categoria
@@ -116,44 +116,36 @@ function updateTotal() {
     }
 }
 
-// Finalizar Pedido no WhatsApp
+// Finalizar Pedido
 function finalizarPedido() {
     if (!currentOrder.burger) {
         alert("Por favor, selecione pelo menos um hambúrguer para continuar.");
-        // Rola a página suavemente até a sessão de burgers
         document.getElementById('burger-grid').scrollIntoView({ behavior: 'smooth' });
         return;
     }
 
-    const phoneNumber = "5591985605052"; // Substituir pelo número real da hamburgueria
-    let message = `Olá! Gostaria de fazer um pedido:\n\n`;
-    
-    message += `🍔 *Burger:* ${currentOrder.burger.name} (${formatCurrency(currentOrder.burger.price)})\n`;
-    
-    if (currentOrder.drink) {
-        message += `🥤 *Bebida:* ${currentOrder.drink.name} (${formatCurrency(currentOrder.drink.price)})\n`;
+    // Save to local storage
+    localStorage.setItem('currentOrder', JSON.stringify(currentOrder));
+
+    // Check if user is logged in
+    const token = localStorage.getItem('user_token');
+    if (token) {
+        window.location.href = 'checkout.html';
     } else {
-        message += `🥤 *Bebida:* Sem bebida\n`;
+        // Redirect to login
+        window.location.href = 'login.html';
     }
-
-    message += `\n💰 *Total:* ${formatCurrency(currentOrder.total)}\n`;
-    message += `\nAguardo confirmação!`;
-
-    const encodedMessage = encodeURIComponent(message);
-    const url = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-
-    window.open(url, '_blank');
 }
 
 // Inicializa
 document.addEventListener('DOMContentLoaded', () => {
     renderProducts();
-    
+
     // Menu Mobile Toggle (Lógica existente do projeto)
     const menuIcon = document.querySelector('.menu-icon');
     const nav = document.querySelector('nav');
-    
-    if(menuIcon) {
+
+    if (menuIcon) {
         menuIcon.addEventListener('click', () => {
             if (nav.style.display === 'flex') {
                 nav.style.display = 'none';

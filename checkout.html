@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - DNT Burger</title>
+    <link rel="icon" href="./assets/img/favicon.icon" type="image/icon">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">DNT <span>•</span> Burger</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container checkout-container">
+            <div class="checkout-section">
+                <h3>Endereço de Entrega</h3>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label>Rua / Avenida</label>
+                        <input type="text" id="address-street" required>
+                    </div>
+                    <div class="row">
+                        <div class="col form-group">
+                            <label>Número</label>
+                            <input type="text" id="address-number" required>
+                        </div>
+                        <div class="col form-group">
+                            <label>Bairro</label>
+                            <input type="text" id="address-neighborhood" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Complemento / Ponto de Referência</label>
+                        <input type="text" id="address-complement">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone de Contato</label>
+                        <input type="text" id="phone" value="91985605052">
+                    </div>
+                </form>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Resumo do Pedido</h3>
+                <div class="order-items-list" id="order-items">
+                    <!-- Items inserted via JS -->
+                </div>
+                <div class="flex-between">
+                    <span>Total:</span>
+                    <strong class="product-price" id="order-total">R$ 0,00</strong>
+                </div>
+
+                <h3 style="margin-top: 30px;">Pagamento</h3>
+                <div class="payment-methods">
+                    <div class="payment-method-card active" onclick="selectPayment('pix')" id="pm-pix">
+                        <i class="fa-brands fa-pix"></i> Pix
+                    </div>
+                    <div class="payment-method-card" onclick="selectPayment('card')" id="pm-card">
+                        <i class="fa-regular fa-credit-card"></i> Cartão
+                    </div>
+                </div>
+
+                <div id="payment-pix" class="payment-details active">
+                    <div class="qr-code-placeholder">
+                        <i class="fa-solid fa-qrcode fa-3x"></i>
+                    </div>
+                    <p style="text-align: center; color: #ccc; font-size: 0.9rem;">
+                        Copie o código abaixo e pague no seu banco:
+                    </p>
+                    <div class="form-group" style="margin-top: 10px;">
+                        <input type="text" value="00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000"
+                            readonly style="text-align: center; cursor: copy;">
+                    </div>
+                </div>
+
+                <div id="payment-card" class="payment-details">
+                    <div class="form-group">
+                        <label>Número do Cartão</label>
+                        <input type="text" placeholder="0000 0000 0000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Nome no Cartão</label>
+                        <input type="text" placeholder="COMO NO CARTAO">
+                    </div>
+                    <div class="row">
+                        <div class="col form-group">
+                            <label>Validade</label>
+                            <input type="text" placeholder="MM/AA">
+                        </div>
+                        <div class="col form-group">
+                            <label>CVV</label>
+                            <input type="text" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary w-100" style="margin-top: 20px;" onclick="confirmOrder()">Finalizar
+                    Pedido</button>
+                <div id="checkout-error" class="form-error" style="margin-top: 10px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { createOrder, isAuthenticated } from './api.js';
+
+        // Check auth
+        if (!isAuthenticated()) {
+            alert('Você precisa estar logado para finalizar o pedido.');
+            window.location.href = 'login.html';
+        }
+
+        // Global state
+        let paymentMethod = 'pix';
+        const currentOrder = JSON.parse(localStorage.getItem('currentOrder'));
+
+        if (!currentOrder) {
+            window.location.href = 'index.html';
+        }
+
+        // Render Summary
+        const itemsContainer = document.getElementById('order-items');
+        const totalEl = document.getElementById('order-total');
+
+        // Convert stored order format to display
+        const products = [];
+        if (currentOrder.burger) products.push(currentOrder.burger);
+        if (currentOrder.drink) products.push(currentOrder.drink);
+
+        products.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'order-item';
+            div.innerHTML = `
+                <span>${p.name}</span>
+                <span>${p.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+            `;
+            itemsContainer.appendChild(div);
+        });
+
+        totalEl.innerText = currentOrder.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        // Payment Toggle
+        window.selectPayment = (method) => {
+            paymentMethod = method;
+            document.querySelectorAll('.payment-method-card').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.payment-details').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`pm-${method}`).classList.add('active');
+            document.getElementById(`payment-${method}`).classList.add('active');
+        };
+
+        // Confirm Order
+        window.confirmOrder = async () => {
+            const street = document.getElementById('address-street').value;
+            const number = document.getElementById('address-number').value;
+            const neighborhood = document.getElementById('address-neighborhood').value;
+
+            if (!street || !number || !neighborhood) {
+                document.getElementById('checkout-error').innerText = 'Por favor, preencha o endereço completo.';
+                return;
+            }
+
+            // Simulação de processamento de pagamento
+            const button = document.querySelector('button');
+            button.innerText = 'Processando...';
+            button.disabled = true;
+
+            try {
+                const fullAddress = `${street}, ${number}, ${neighborhood}`;
+
+                const orderData = {
+                    products: products,
+                    total: currentOrder.total,
+                    payment_method: paymentMethod,
+                    address: fullAddress
+                };
+
+                const result = await createOrder(orderData);
+
+                // Clear cart
+                localStorage.removeItem('currentOrder');
+
+                // Redirect
+                window.location.href = `confirmation.html?id=${result.id}`;
+
+            } catch (error) {
+                document.getElementById('checkout-error').innerText = 'Erro ao processar pedido: ' + error.message;
+                button.innerText = 'Finalizar Pedido';
+                button.disabled = false;
+            }
+        };
+    </script>
+</body>
+
+</html>
