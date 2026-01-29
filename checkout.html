@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - DNT Burger</title>
     <link rel="icon" href="./assets/favicon.icon" type="image/icon">
-    <link rel="stylesheet" href="./style.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 
@@ -61,10 +61,10 @@
 
                 <h3 style="margin-top: 30px;">Pagamento</h3>
                 <div class="payment-methods">
-                    <div class="payment-method-card active" onclick="selectPayment('pix')" id="pm-pix">
+                    <div class="payment-method-card active" id="pm-pix">
                         <i class="fa-brands fa-pix"></i> Pix
                     </div>
-                    <div class="payment-method-card" onclick="selectPayment('card')" id="pm-card">
+                    <div class="payment-method-card" id="pm-card">
                         <i class="fa-regular fa-credit-card"></i> Cartão
                     </div>
                 </div>
@@ -103,102 +103,14 @@
                     </div>
                 </div>
 
-                <button class="btn-primary w-100" style="margin-top: 20px;" onclick="confirmOrder()">Finalizar
+                <button class="btn-primary w-100" style="margin-top: 20px;">Finalizar
                     Pedido</button>
                 <div id="checkout-error" class="form-error" style="margin-top: 10px;"></div>
             </div>
         </div>
     </main>
 
-    <script type="module">
-        import { createOrder, isAuthenticated } from './api.js';
-
-        // Check auth
-        if (!isAuthenticated()) {
-            alert('Você precisa estar logado para finalizar o pedido.');
-            window.location.href = 'login.html';
-        }
-
-        // Global state
-        let paymentMethod = 'pix';
-        const currentOrder = JSON.parse(localStorage.getItem('currentOrder'));
-
-        if (!currentOrder) {
-            window.location.href = 'index.html';
-        }
-
-        // Render Summary
-        const itemsContainer = document.getElementById('order-items');
-        const totalEl = document.getElementById('order-total');
-
-        // Convert stored order format to display
-        const products = [];
-        if (currentOrder.burger) products.push(currentOrder.burger);
-        if (currentOrder.drink) products.push(currentOrder.drink);
-
-        products.forEach(p => {
-            const div = document.createElement('div');
-            div.className = 'order-item';
-            div.innerHTML = `
-                <span>${p.name}</span>
-                <span>${p.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
-            `;
-            itemsContainer.appendChild(div);
-        });
-
-        totalEl.innerText = currentOrder.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-        // Payment Toggle
-        window.selectPayment = (method) => {
-            paymentMethod = method;
-            document.querySelectorAll('.payment-method-card').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.payment-details').forEach(el => el.classList.remove('active'));
-
-            document.getElementById(`pm-${method}`).classList.add('active');
-            document.getElementById(`payment-${method}`).classList.add('active');
-        };
-
-        // Confirm Order
-        window.confirmOrder = async () => {
-            const street = document.getElementById('address-street').value;
-            const number = document.getElementById('address-number').value;
-            const neighborhood = document.getElementById('address-neighborhood').value;
-
-            if (!street || !number || !neighborhood) {
-                document.getElementById('checkout-error').innerText = 'Por favor, preencha o endereço completo.';
-                return;
-            }
-
-            // Simulação de processamento de pagamento
-            const button = document.querySelector('button');
-            button.innerText = 'Processando...';
-            button.disabled = true;
-
-            try {
-                const fullAddress = `${street}, ${number}, ${neighborhood}`;
-
-                const orderData = {
-                    products: products,
-                    total: currentOrder.total,
-                    payment_method: paymentMethod,
-                    address: fullAddress
-                };
-
-                const result = await createOrder(orderData);
-
-                // Clear cart
-                localStorage.removeItem('currentOrder');
-
-                // Redirect
-                window.location.href = `confirmation.html?id=${result.id}`;
-
-            } catch (error) {
-                document.getElementById('checkout-error').innerText = 'Erro ao processar pedido: ' + error.message;
-                button.innerText = 'Finalizar Pedido';
-                button.disabled = false;
-            }
-        };
-    </script>
+    <script type="module" src="/src/checkout.ts"></script>
 </body>
 
 </html>

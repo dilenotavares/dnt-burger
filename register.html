@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro - DNT Burger</title>
     <link rel="icon" href="./assets/favicon.icon" type="image/icon">
-    <link rel="stylesheet" href="./style.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 
@@ -44,27 +44,7 @@
         </div>
     </main>
 
-    <script type="module">
-        import { register } from './api.js';
-
-        const registerForm = document.getElementById('register-form');
-        const errorMessage = document.getElementById('error-message');
-
-        registerForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            try {
-                errorMessage.innerText = '';
-                await register(name, email, password);
-                window.location.href = 'index.html';
-            } catch (error) {
-                errorMessage.innerText = 'Erro ao cadastrar: ' + error.message;
-            }
-        });
-    </script>
+    <script type="module" src="/src/register.ts"></script>
 </body>
 
 </html>

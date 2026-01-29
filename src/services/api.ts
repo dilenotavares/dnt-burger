@@ -1,6 +1,8 @@
+import { AuthResponse } from '../types';
+
 const API_URL = 'http://localhost:3001/api';
 
-export async function login(email, password) {
+export async function login(email: string, password: string): Promise<AuthResponse> {
     try {
         const response = await fetch(`${API_URL}/login`, {
             method: 'POST',
@@ -11,7 +13,7 @@ export async function login(email, password) {
         if (data.auth) {
             localStorage.setItem('user_token', data.token);
             localStorage.setItem('user_data', JSON.stringify(data.user));
-            return data;
+            return data as AuthResponse;
         } else {
             throw new Error(data.message || 'Login failed');
         }
@@ -20,7 +22,7 @@ export async function login(email, password) {
     }
 }
 
-export async function register(name, email, password) {
+export async function register(name: string, email: string, password: string): Promise<AuthResponse> {
     try {
         const response = await fetch(`${API_URL}/register`, {
             method: 'POST',
@@ -31,7 +33,7 @@ export async function register(name, email, password) {
         if (data.auth) {
             localStorage.setItem('user_token', data.token);
             localStorage.setItem('user_data', JSON.stringify(data.user));
-            return data;
+            return data as AuthResponse;
         } else {
             throw new Error(data.message || 'Registration failed');
         }
@@ -40,7 +42,7 @@ export async function register(name, email, password) {
     }
 }
 
-export async function createOrder(orderData) {
+export async function createOrder(orderData: any): Promise<any> {
     const token = localStorage.getItem('user_token');
     if (!token) throw new Error('User not authenticated');
 
@@ -64,7 +66,7 @@ export async function createOrder(orderData) {
     }
 }
 
-export async function getOrder(orderId) {
+export async function getOrder(orderId: number | string): Promise<any> {
     try {
         const response = await fetch(`${API_URL}/orders/${orderId}`);
         if (response.ok) {
@@ -77,12 +79,12 @@ export async function getOrder(orderId) {
     }
 }
 
-export function logout() {
+export function logout(): void {
     localStorage.removeItem('user_token');
     localStorage.removeItem('user_data');
     window.location.href = 'index.html';
 }
 
-export function isAuthenticated() {
+export function isAuthenticated(): boolean {
     return !!localStorage.getItem('user_token');
 }

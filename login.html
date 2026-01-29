@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - DNT Burger</title>
     <link rel="icon" href="./assets/favicon.icon" type="image/icon">
-    <link rel="stylesheet" href="./style.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
+
 <body>
     <header>
         <div class="container">
@@ -39,28 +41,7 @@
         </div>
     </main>
 
-    <script type="module">
-        import { login } from './api.js';
-
-        const loginForm = document.getElementById('login-form');
-        const errorMessage = document.getElementById('error-message');
-
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            try {
-                errorMessage.innerText = '';
-                await login(email, password);
-                
-                // Lógica de redirecionamento: se vieram do carrinho, vão para a verificação detalhada; caso contrário, para a página inicial.
-                // Por enquanto, um simples redirecionamento.
-                window.location.href = 'index.html';
-            } catch (error) {
-                errorMessage.innerText = 'Erro ao fazer login: ' + error.message;
-            }
-        });
-    </script>
+    <script type="module" src="/src/login.ts"></script>
 </body>
+
 </html>

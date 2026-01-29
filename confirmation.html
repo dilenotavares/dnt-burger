@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedido Confirmado - DNT Burger</title>
     <link rel="icon" href="./assets/img/favicon.icon" type="image/icon">
-    <link rel="stylesheet" href="./style.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 
@@ -17,7 +17,7 @@
                 <a href="index.html">DNT <span>•</span> Burger</a>
             </div>
             <!-- Logout Button -->
-            <button onclick="logoutClicked()" class="btn-outline" style="border:none; cursor:pointer;">Sair</button>
+            <button class="btn-outline" style="border:none; cursor:pointer;">Sair</button>
         </div>
     </header>
 
@@ -45,43 +45,7 @@
         <a href="index.html" class="btn-primary" style="margin-top: 40px;">VOLTAR AO INÍCIO</a>
     </main>
 
-    <script type="module">
-        import { getOrder, logout } from './api.js';
-
-        window.logoutClicked = logout;
-
-        const params = new URLSearchParams(window.location.search);
-        const orderId = params.get('id');
-
-        if (!orderId) {
-            window.location.href = 'index.html';
-        }
-
-        document.getElementById('order-id').innerText = orderId;
-
-        async function loadOrder() {
-            try {
-                const order = await getOrder(orderId);
-                const products = JSON.parse(order.products);
-
-                const list = document.getElementById('items-list');
-                products.forEach(p => {
-                    const div = document.createElement('div');
-                    div.className = 'flex-between';
-                    div.innerHTML = `<span>${p.name}</span> <span>R$ ${p.price.toFixed(2)}</span>`;
-                    list.appendChild(div);
-                });
-
-                document.getElementById('order-total').innerText = order.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                document.getElementById('order-address').innerText = order.address;
-
-            } catch (error) {
-                alert('Erro ao carregar pedido.');
-            }
-        }
-
-        loadOrder();
-    </script>
+    <script type="module" src="/src/confirmation.ts"></script>
 </body>
 
 </html>

@@ -7,10 +7,8 @@
     <title>Cardápio - DNT Burger</title>
     <link rel="icon" href="./assets/favicon.icon" type="image/icon">
     <!-- Importa o CSS Base (do projeto original) -->
-    <link rel="stylesheet" href="./style.css" type="text/css" />
-    <!-- Importa o CSS Específico da página de pedidos -->
-    <link rel="stylesheet" href="./burgers.css" type="text/css" />
-    
+
+
     <!-- Ícones FontAwesome para o WhatsApp e Checks -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
@@ -60,7 +58,7 @@
                         <h2>1. Escolha seu Burger 🍔</h2>
                         <span class="step-indicator">Obrigatório</span>
                     </div>
-                    
+
                     <div class="products-grid selection-grid" id="burger-grid">
                         <!-- Itens serão inseridos via JavaScript -->
                     </div>
@@ -74,7 +72,7 @@
                         <h2>2. Escolha sua Bebida 🥤</h2>
                         <span class="step-indicator">Opcional</span>
                     </div>
-                    
+
                     <div class="products-grid selection-grid" id="drinks-grid">
                         <!-- Itens serão inseridos via JavaScript -->
                     </div>
@@ -84,7 +82,7 @@
     </main>
 
     <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <a href="{`https://wa.me/5591985605052?text=Quero um combo`}" id="whatsapp-float" class="whatsapp-btn-float" onclick="finalizarPedido()">
+    <a href="#" id="whatsapp-float" class="whatsapp-btn-float">
         <i class="fa-brands fa-whatsapp"></i> WhatsApp
     </a>
 
@@ -95,7 +93,7 @@
                 <span>Total do Pedido:</span>
                 <strong id="total-price">R$ 0,00</strong>
             </div>
-            <button onclick="finalizarPedido()" class="finish-btn">
+            <button class="finish-btn">
                 Concluir Pedido <i class="fa-brands fa-whatsapp"></i>
             </button>
         </div>
@@ -106,11 +104,12 @@
             <div class="logo">
                 <a href="">DNT <span>•</span> Burger</a>
             </div>
-            <div class="copyrights">Criado por <a href="https://wa.me/5591985605052?text=Quero comprar esse site">Dileno Tavares</a></div>
+            <div class="copyrights">Criado por <a href="https://wa.me/5591985605052?text=Quero comprar esse site">Dileno
+                    Tavares</a></div>
         </div>
     </footer>
 
-    <script src="./script.js"></script>
+    <script type="module" src="/src/main.ts"></script>
 </body>
 
 </html>

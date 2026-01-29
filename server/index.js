@@ -12,7 +12,7 @@ const SECRET_KEY = 'your_super_secret_key_change_this_in_production';
 app.use(cors());
 app.use(bodyParser.json());
 
-// Register Endpoint
+// Register Endpoint/Ponto de extremidade de registro
 app.post('/api/register', (req, res) => {
     const { name, email, password } = req.body;
     const hashedPassword = bcrypt.hashSync(password, 8);
@@ -26,14 +26,14 @@ app.post('/api/register', (req, res) => {
                 }
                 return res.status(500).send({ message: 'Error registering user.' });
             }
-            // Auto login after register
+            // Login automático após o cadastro
             const token = jwt.sign({ id: this.lastID }, SECRET_KEY, { expiresIn: 86400 });
             res.status(200).send({ auth: true, token: token, user: { id: this.lastID, name: name, email: email } });
         }
     );
 });
 
-// Login Endpoint
+// Login Endpoint/Ponto de extremidade de login
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
 
@@ -49,7 +49,7 @@ app.post('/api/login', (req, res) => {
     });
 });
 
-// Create Order
+// Criar pedido
 app.post('/api/orders', (req, res) => {
     const token = req.headers['x-access-token'];
     if (!token) return res.status(401).send({ auth: false, message: 'No token provided.' });
@@ -70,10 +70,10 @@ app.post('/api/orders', (req, res) => {
     });
 });
 
-// Get Order
+// Fazer o pedido
 app.get('/api/orders/:id', (req, res) => {
     const orderId = req.params.id;
-    // For simplicity, not checking token ownership here, but in prod you should
+    // Para simplificar, não estamos verificando a propriedade do token aqui, mas em produção você deveria.
     db.get(`SELECT * FROM orders WHERE id = ?`, [orderId], (err, order) => {
         if (err) return res.status(500).send("There was a problem finding the order.");
         if (!order) return res.status(404).send("No order found.");
