@@ -3,46 +3,56 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Pedido Confirmado - DNT Burger</title>
-    <link rel="icon" href="./assets/img/favicon.icon" type="image/icon">
-
+    <meta name="theme-color" content="#141414">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Seu Logotipo">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
+    <link rel="icon" href="./assets/favicon.icon" type="image/icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <div class="container">
             <div class="logo">
-                <a href="index.html">DNT <span>•</span> Burger</a>
+                <a href="index.html">Seu <span>•</span> Logotipo</a>
             </div>
-            <!-- Logout Button -->
-            <button class="btn-outline" style="border:none; cursor:pointer;">Sair</button>
+            <div class="header-actions">
+                <button type="button" id="install-app-btn" class="install-app-btn" aria-label="Baixar aplicativo no celular">
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    <span>Baixar App</span>
+                </button>
+                <button type="button" id="logout-btn" class="btn-outline" style="border:none;">Sair</button>
+            </div>
         </div>
     </header>
 
-    <main class="confirmation-container">
-        <i class="fa-solid fa-circle-check success-icon"></i>
+    <main id="main-content" class="confirmation-container">
+        <i class="fa-solid fa-circle-check success-icon" aria-hidden="true"></i>
         <h1>Pedido Confirmado!</h1>
         <p>Seu pedido foi recebido e já está sendo preparado com muito carinho.</p>
 
-        <div class="confirmation-card" id="order-details">
-            <h3>Detalhes do Pedido #<span id="order-id">...</span></h3>
-            <div id="items-list">
-                <!-- Items loaded here -->
-            </div>
+        <div class="confirmation-card" id="order-details" aria-live="polite">
+            <h2>Detalhes do Pedido #<span id="order-id">...</span></h2>
+            <div id="items-list"></div>
             <div class="flex-between"
                 style="margin-top: 20px; font-size: 1.2rem; border-top: 1px solid #333; padding-top: 15px;">
                 <strong>Total:</strong>
-                <strong style="color: #FE6A0F;" id="order-total">R$ ...</strong>
+                <strong style="color: #ff8533;" id="order-total">R$ ...</strong>
             </div>
             <div style="margin-top: 20px;">
                 <p><strong>Entregar em:</strong></p>
-                <p style="color: #ccc;" id="order-address">...</p>
+                <p style="color: #d4d4d4;" id="order-address">...</p>
             </div>
         </div>
 
-        <a href="index.html" class="btn-primary" style="margin-top: 40px;">VOLTAR AO INÍCIO</a>
+        <a href="index.html" class="btn-primary" style="margin-top: 32px;">VOLTAR AO INÍCIO</a>
     </main>
 
     <script type="module" src="/src/confirmation.ts"></script>

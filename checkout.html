@@ -3,110 +3,125 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Checkout - DNT Burger</title>
+    <meta name="theme-color" content="#141414">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Seu Logotipo">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
     <link rel="icon" href="./assets/favicon.icon" type="image/icon">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <div class="container">
             <div class="logo">
-                <a href="index.html">DNT <span>•</span> Burger</a>
+                <a href="index.html">Seu <span>•</span> Logotipo</a>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="install-app-btn" class="install-app-btn" aria-label="Baixar aplicativo no celular">
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    <span>Baixar App</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <main class="checkout-page">
+    <main id="main-content" class="checkout-page">
         <div class="container checkout-container">
-            <div class="checkout-section">
-                <h3>Endereço de Entrega</h3>
+            <section class="checkout-section" aria-labelledby="address-heading">
+                <h2 id="address-heading">Endereço de Entrega</h2>
                 <form id="checkout-form">
                     <div class="form-group">
-                        <label>Rua / Avenida</label>
-                        <input type="text" id="address-street" required>
+                        <label for="address-street">Rua / Avenida</label>
+                        <input type="text" id="address-street" autocomplete="street-address" required placeholder="Ex: Av. Paulista">
                     </div>
                     <div class="row">
                         <div class="col form-group">
-                            <label>Número</label>
-                            <input type="text" id="address-number" required>
+                            <label for="address-number">Número</label>
+                            <input type="text" id="address-number" inputmode="numeric" required placeholder="Ex: 100">
                         </div>
                         <div class="col form-group">
-                            <label>Bairro</label>
-                            <input type="text" id="address-neighborhood" required>
+                            <label for="address-neighborhood">Bairro</label>
+                            <input type="text" id="address-neighborhood" required placeholder="Ex: Centro">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Complemento / Ponto de Referência</label>
-                        <input type="text" id="address-complement">
+                        <label for="address-complement">Complemento / Ponto de Referência</label>
+                        <input type="text" id="address-complement" placeholder="Apto, bloco, referência...">
                     </div>
                     <div class="form-group">
-                        <label>Telefone de Contato</label>
-                        <input type="text" id="phone" value="91985605052">
+                        <label for="phone">Telefone de Contato</label>
+                        <input type="tel" id="phone" autocomplete="tel" required placeholder="(91) 98560-5052">
                     </div>
                 </form>
-            </div>
+            </section>
 
-            <div class="checkout-section">
-                <h3>Resumo do Pedido</h3>
-                <div class="order-items-list" id="order-items">
-                    <!-- Items inserted via JS -->
-                </div>
+            <section class="checkout-section" aria-labelledby="summary-heading">
+                <h2 id="summary-heading">Resumo do Pedido</h2>
+                <div class="order-items-list" id="order-items"></div>
                 <div class="flex-between">
                     <span>Total:</span>
-                    <strong class="product-price" id="order-total">R$ 0,00</strong>
+                    <strong class="product-price" id="order-total" aria-live="polite">R$ 0,00</strong>
                 </div>
 
-                <h3 style="margin-top: 30px;">Pagamento</h3>
-                <div class="payment-methods">
-                    <div class="payment-method-card active" id="pm-pix">
-                        <i class="fa-brands fa-pix"></i> Pix
-                    </div>
-                    <div class="payment-method-card" id="pm-card">
-                        <i class="fa-regular fa-credit-card"></i> Cartão
-                    </div>
+                <h3 style="margin-top: 28px;">Pagamento</h3>
+                <div class="payment-methods" role="group" aria-label="Forma de pagamento">
+                    <button type="button" class="payment-method-card active" id="pm-pix" aria-pressed="true">
+                        <i class="fa-brands fa-pix" aria-hidden="true"></i> Pix
+                    </button>
+                    <button type="button" class="payment-method-card" id="pm-card" aria-pressed="false">
+                        <i class="fa-regular fa-credit-card" aria-hidden="true"></i> Cartão
+                    </button>
                 </div>
 
                 <div id="payment-pix" class="payment-details active">
-                    <div class="qr-code-placeholder">
-                        <i class="fa-solid fa-qrcode fa-3x"></i>
+                    <div class="qr-code-placeholder" aria-label="QR Code Pix demonstrativo">
+                        <i class="fa-solid fa-qrcode fa-3x" aria-hidden="true"></i>
                     </div>
-                    <p style="text-align: center; color: #ccc; font-size: 0.9rem;">
+                    <p style="text-align: center; color: #d4d4d4; font-size: 0.9rem;">
                         Copie o código abaixo e pague no seu banco:
                     </p>
                     <div class="form-group" style="margin-top: 10px;">
-                        <input type="text" value="00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000"
+                        <label for="pix-code" class="sr-only">Código Pix copia e cola</label>
+                        <input type="text" id="pix-code"
+                            value="00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000"
                             readonly style="text-align: center; cursor: copy;">
                     </div>
+                    <button type="button" id="copy-pix-btn" class="btn-outline w-100">Copiar Código Pix</button>
                 </div>
 
                 <div id="payment-card" class="payment-details">
                     <div class="form-group">
-                        <label>Número do Cartão</label>
-                        <input type="text" placeholder="0000 0000 0000 0000">
+                        <label for="card-number">Número do Cartão</label>
+                        <input type="text" id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
                     </div>
                     <div class="form-group">
-                        <label>Nome no Cartão</label>
-                        <input type="text" placeholder="COMO NO CARTAO">
+                        <label for="card-name">Nome no Cartão</label>
+                        <input type="text" id="card-name" autocomplete="cc-name" placeholder="COMO NO CARTÃO">
                     </div>
                     <div class="row">
                         <div class="col form-group">
-                            <label>Validade</label>
-                            <input type="text" placeholder="MM/AA">
+                            <label for="card-expiry">Validade</label>
+                            <input type="text" id="card-expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA">
                         </div>
                         <div class="col form-group">
-                            <label>CVV</label>
-                            <input type="text" placeholder="123">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
                         </div>
                     </div>
                 </div>
 
-                <button class="btn-primary w-100" style="margin-top: 20px;">Finalizar
-                    Pedido</button>
-                <div id="checkout-error" class="form-error" style="margin-top: 10px;"></div>
-            </div>
+                <button type="button" id="confirm-order-btn" class="btn-primary w-100" style="margin-top: 20px;">
+                    Finalizar Pedido
+                </button>
+                <div id="checkout-error" class="form-error" role="alert" aria-live="polite" style="margin-top: 10px;"></div>
+            </section>
         </div>
     </main>
 

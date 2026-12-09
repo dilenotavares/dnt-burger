@@ -34,10 +34,25 @@ function initDb() {
             total REAL,
             payment_method TEXT,
             address TEXT,
+            complement TEXT,
+            phone TEXT,
             status TEXT DEFAULT 'Pending',
             date DATETIME DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY(user_id) REFERENCES users(id)
         )`);
+
+        // Garante colunas novas em bancos já existentes
+        db.all(`PRAGMA table_info(orders)`, (err, columns) => {
+            if (!err && Array.isArray(columns)) {
+                const colNames = columns.map((c) => c.name);
+                if (!colNames.includes('complement')) {
+                    db.run(`ALTER TABLE orders ADD COLUMN complement TEXT`);
+                }
+                if (!colNames.includes('phone')) {
+                    db.run(`ALTER TABLE orders ADD COLUMN phone TEXT`);
+                }
+            }
+        });
 
         console.log('Database tables initialized.');
     });

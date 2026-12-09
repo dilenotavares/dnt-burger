@@ -1,0 +1,26 @@
+{
+  "name": "Seu Logotipo - Hamburgueria Artesanal",
+  "short_name": "Seu Logotipo",
+  "description": "Monte seu combo de hambúrguer artesanal e bebida com pedido rápido.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141414",
+  "theme_color": "#FE6A0F",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

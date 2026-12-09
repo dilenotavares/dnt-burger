@@ -1,81 +1,106 @@
-import { AuthResponse } from '../types';
+import { AuthResponse, User } from '../types';
 
-const API_URL = 'http://localhost:3001/api';
+const API_URL =
+    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_URL || '/api';
+
+async function parseJsonSafe(response: Response): Promise<any> {
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+        return response.json();
+    }
+    const text = await response.text();
+    return { message: text || `Erro HTTP ${response.status}` };
+}
 
 export async function login(email: string, password: string): Promise<AuthResponse> {
-    try {
-        const response = await fetch(`${API_URL}/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
-        const data = await response.json();
-        if (data.auth) {
-            localStorage.setItem('user_token', data.token);
-            localStorage.setItem('user_data', JSON.stringify(data.user));
-            return data as AuthResponse;
-        } else {
-            throw new Error(data.message || 'Login failed');
-        }
-    } catch (error) {
-        throw error;
+    const response = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok && data.auth) {
+        localStorage.setItem('user_token', data.token);
+        localStorage.setItem('user_data', JSON.stringify(data.user));
+        return data as AuthResponse;
     }
+    throw new Error(data.message || 'Falha ao fazer login.');
 }
 
 export async function register(name: string, email: string, password: string): Promise<AuthResponse> {
-    try {
-        const response = await fetch(`${API_URL}/register`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, password })
-        });
-        const data = await response.json();
-        if (data.auth) {
-            localStorage.setItem('user_token', data.token);
-            localStorage.setItem('user_data', JSON.stringify(data.user));
-            return data as AuthResponse;
-        } else {
-            throw new Error(data.message || 'Registration failed');
-        }
-    } catch (error) {
-        throw error;
+    const response = await fetch(`${API_URL}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok && data.auth) {
+        localStorage.setItem('user_token', data.token);
+        localStorage.setItem('user_data', JSON.stringify(data.user));
+        return data as AuthResponse;
     }
+    throw new Error(data.message || 'Falha ao realizar cadastro.');
+}
+
+export async function resetPassword(email: string, newPassword: string): Promise<{ success: boolean; message: string }> {
+    const response = await fetch(`${API_URL}/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, newPassword })
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok && data.success) {
+        return data;
+    }
+    throw new Error(data.message || 'Não foi possível redefinir a senha.');
 }
 
 export async function createOrder(orderData: any): Promise<any> {
     const token = localStorage.getItem('user_token');
-    if (!token) throw new Error('User not authenticated');
+    if (!token) throw new Error('Usuário não autenticado.');
 
-    try {
-        const response = await fetch(`${API_URL}/orders`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-access-token': token
-            },
-            body: JSON.stringify(orderData)
-        });
-        const data = await response.json();
-        if (response.ok) {
-            return data;
-        } else {
-            throw new Error(data.message || 'Order creation failed');
-        }
-    } catch (error) {
-        throw error;
+    const response = await fetch(`${API_URL}/orders`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-access-token': token
+        },
+        body: JSON.stringify(orderData)
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok) {
+        return data;
     }
+    if (response.status === 401) {
+        localStorage.removeItem('user_token');
+        localStorage.removeItem('user_data');
+    }
+    throw new Error(data.message || 'Erro ao criar o pedido.');
 }
 
 export async function getOrder(orderId: number | string): Promise<any> {
-    try {
-        const response = await fetch(`${API_URL}/orders/${orderId}`);
-        if (response.ok) {
-            return await response.json();
-        } else {
-            throw new Error('Order not found');
+    const token = localStorage.getItem('user_token');
+    if (!token) throw new Error('Usuário não autenticado.');
+
+    const response = await fetch(`${API_URL}/orders/${orderId}`, {
+        headers: {
+            'x-access-token': token
         }
-    } catch (error) {
-        throw error;
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok) {
+        return data;
+    }
+    throw new Error(data.message || 'Pedido não encontrado.');
+}
+
+export function getCurrentUser(): User | null {
+    const raw = localStorage.getItem('user_data');
+    if (!raw) return null;
+    try {
+        return JSON.parse(raw) as User;
+    } catch {
+        return null;
     }
 }
 

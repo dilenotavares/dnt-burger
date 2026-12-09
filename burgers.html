@@ -3,45 +3,54 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cardápio - DNT Burger</title>
+    <meta name="theme-color" content="#141414">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Seu Logotipo">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
     <link rel="icon" href="./assets/favicon.icon" type="image/icon">
-    <!-- Importa o CSS Base (do projeto original) -->
-
-
-    <!-- Ícones FontAwesome para o WhatsApp e Checks -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <div class="container">
             <div class="logo">
-                <a href="index.html">DNT <span>•</span> Burger</a>
+                <a href="index.html">Seu <span>•</span> Logotipo</a>
             </div>
-            <nav>
+            <nav id="main-nav" aria-label="Navegação principal">
                 <ul class="leftside">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="burgers.html" class="active">Burgers</a></li>
+                    <li><a href="burgers.html" class="active" aria-current="page">Burgers</a></li>
                     <li><a href="bebidas.html">Bebidas</a></li>
                 </ul>
                 <div class="rightside">
-                    <a href="#" class="button nav-cart-btn">
-                        <i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span>
+                    <a href="#" class="button nav-cart-btn" aria-label="Itens selecionados no carrinho">
+                        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> <span id="cart-count" aria-live="polite">0</span>
                     </a>
                 </div>
             </nav>
-            <div class="menu">
-                <div class="menu-icon">
-                    <div></div>
-                    <div></div>
-                    <div></div>
+            <div class="header-actions">
+                <button type="button" id="install-app-btn" class="install-app-btn" aria-label="Baixar aplicativo no celular">
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    <span>Baixar App</span>
+                </button>
+                <div class="menu">
+                    <button type="button" class="menu-icon" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Cabeçalho da Página -->
     <section class="page-header">
         <div class="container">
             <h1>Monte seu Combo</h1>
@@ -49,52 +58,44 @@
         </div>
     </section>
 
-    <main>
+    <main id="main-content">
         <form id="order-form">
-            <!-- SESSÃO 1: BURGERS -->
-            <section class="selection-section">
+            <section class="selection-section" aria-labelledby="burgers-heading">
                 <div class="container">
                     <div class="section-title">
-                        <h2>1. Escolha seu Burger 🍔</h2>
+                        <h2 id="burgers-heading">1. Escolha seu Burger <span aria-hidden="true">🍔</span></h2>
                         <span class="step-indicator">Obrigatório</span>
                     </div>
 
-                    <div class="products-grid selection-grid" id="burger-grid">
-                        <!-- Itens serão inseridos via JavaScript -->
-                    </div>
+                    <div class="products-grid selection-grid" id="burger-grid"></div>
                 </div>
             </section>
 
-            <!-- SESSÃO 2: BEBIDAS -->
-            <section class="selection-section bg-darker">
+            <section class="selection-section bg-darker" aria-labelledby="drinks-heading">
                 <div class="container">
                     <div class="section-title">
-                        <h2>2. Escolha sua Bebida 🥤</h2>
+                        <h2 id="drinks-heading">2. Escolha sua Bebida <span aria-hidden="true">🥤</span></h2>
                         <span class="step-indicator">Opcional</span>
                     </div>
 
-                    <div class="products-grid selection-grid" id="drinks-grid">
-                        <!-- Itens serão inseridos via JavaScript -->
-                    </div>
+                    <div class="products-grid selection-grid" id="drinks-grid"></div>
                 </div>
             </section>
         </form>
     </main>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <a href="#" id="whatsapp-float" class="whatsapp-btn-float">
-        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    <a href="#" id="whatsapp-float" class="whatsapp-btn-float" aria-label="Concluir pedido via WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
     </a>
 
-    <!-- Barra de Resumo (Aparece Mobile/Desktop ao selecionar) -->
-    <div class="order-summary" id="order-summary">
+    <div class="order-summary" id="order-summary" role="region" aria-label="Resumo do pedido">
         <div class="container summary-content">
             <div class="total-info">
                 <span>Total do Pedido:</span>
-                <strong id="total-price">R$ 0,00</strong>
+                <strong id="total-price" aria-live="polite">R$ 0,00</strong>
             </div>
-            <button class="finish-btn">
-                Concluir Pedido <i class="fa-brands fa-whatsapp"></i>
+            <button type="button" class="finish-btn">
+                Concluir Pedido <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             </button>
         </div>
     </div>
@@ -102,10 +103,9 @@
     <footer>
         <div class="container">
             <div class="logo">
-                <a href="">DNT <span>•</span> Burger</a>
+                <a href="index.html">Seu <span>•</span> Logotipo</a>
             </div>
-            <div class="copyrights">Criado por <a href="https://wa.me/5591985605052?text=Quero comprar esse site">Dileno
-                    Tavares</a></div>
+            <div class="copyrights">Criado por <a href="https://wa.me/5591985605052?text=Quero comprar esse site">Dileno Nunes Tavares</a></div>
         </div>
     </footer>
 

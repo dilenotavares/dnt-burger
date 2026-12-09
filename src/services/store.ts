@@ -1,11 +1,17 @@
 import { OrderState, Product } from '../types';
 
+const STORAGE_KEY = 'currentOrder';
+
 export class OrderStore {
     private state: OrderState = {
         burger: null,
         drink: null,
         total: 0
     };
+
+    constructor() {
+        this.loadFromLocalStorage();
+    }
 
     get(type: 'burger' | 'drink'): Product | null {
         return type === 'burger' ? this.state.burger : this.state.drink;
@@ -18,6 +24,7 @@ export class OrderStore {
             this.state.drink = product;
         }
         this.calculateTotal();
+        this.saveToLocalStorage();
     }
 
     private calculateTotal() {
@@ -32,8 +39,26 @@ export class OrderStore {
         return { ...this.state };
     }
 
+    loadFromLocalStorage() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw) as Partial<OrderState>;
+            this.state.burger = parsed.burger || null;
+            this.state.drink = parsed.drink || null;
+            this.calculateTotal();
+        } catch {
+            this.state = { burger: null, drink: null, total: 0 };
+        }
+    }
+
     saveToLocalStorage() {
-        localStorage.setItem('currentOrder', JSON.stringify(this.state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    }
+
+    clear() {
+        this.state = { burger: null, drink: null, total: 0 };
+        localStorage.removeItem(STORAGE_KEY);
     }
 }
 
