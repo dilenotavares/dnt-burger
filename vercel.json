@@ -5,6 +5,7 @@
     { "source": "/bebidas", "destination": "/bebidas.html" },
     { "source": "/burgers", "destination": "/burgers.html" },
     { "source": "/checkout", "destination": "/checkout.html" },
+    { "source": "/tracking", "destination": "/tracking.html" },
     { "source": "/confirmation", "destination": "/confirmation.html" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/register", "destination": "/register.html" },

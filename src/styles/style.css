@@ -667,6 +667,150 @@ footer {
     margin-bottom: 10px;
 }
 
+/* --- Tracking / Rota de Espera (Mobile-First) --- */
+.tracking-container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+    flex: 1;
+}
+
+.tracking-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.tracking-header h1 {
+    font-family: 'Calistoga', serif;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    margin-bottom: 8px;
+}
+
+.source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #2b2b2b;
+    color: #ff9c59;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.wait-metrics {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.wait-metric-card {
+    background-color: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.wait-metric-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 4px;
+}
+
+.wait-metric-value {
+    font-family: 'Calistoga', serif;
+    font-size: 1.65rem;
+    color: #ff8533;
+}
+
+.status-stepper {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.status-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px;
+    border-radius: 8px;
+    opacity: 0.55;
+    transition: opacity 0.25s, background-color 0.25s;
+}
+
+.status-step.completed,
+.status-step.current {
+    opacity: 1;
+}
+
+.status-step.current {
+    background-color: rgba(254, 106, 15, 0.12);
+    border: 1px solid rgba(254, 106, 15, 0.45);
+}
+
+.step-dot {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background-color: #2c2c2c;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.status-step.completed .step-dot {
+    background-color: #1d9f4d;
+    border-color: #1d9f4d;
+}
+
+.status-step.current .step-dot {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.step-info strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.step-info span {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.tracking-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+@media (min-width: 540px) {
+    .wait-metrics {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tracking-actions {
+        flex-direction: row;
+    }
+}
+
 /* Modal PWA (Instruções iOS / Instalação) */
 .pwa-modal-backdrop {
     position: fixed;

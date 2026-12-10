@@ -123,7 +123,7 @@ async function confirmOrder() {
 
         const result = await createOrder(orderData);
         localStorage.removeItem('currentOrder');
-        window.location.href = `confirmation.html?id=${result.id}`;
+        window.location.href = `tracking.html?id=${result.id}`;
     } catch (error: any) {
         if (errorEl) errorEl.innerText = error.message || 'Erro ao processar pedido.';
         if (button) {

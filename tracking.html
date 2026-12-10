@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Acompanhar Pedido - DNT Burger</title>
+    <meta name="theme-color" content="#141414">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Seu Logotipo">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
+    <link rel="icon" href="./assets/favicon.icon" type="image/icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Seu <span>•</span> Logotipo</a>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="install-app-btn" class="install-app-btn" aria-label="Baixar aplicativo no celular">
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    <span>Baixar App</span>
+                </button>
+                <button type="button" id="logout-btn" class="btn-outline" style="border:none;">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="tracking-container">
+        <div class="tracking-header">
+            <div class="source-badge" id="order-source-badge">
+                <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                <span id="order-source-label">Pedido Online</span>
+            </div>
+            <h1>Acompanhe seu Pedido #<span id="order-display-id">...</span></h1>
+            <p id="status-subtitle" aria-live="polite" style="color: #b3b3b3;">Consultando fila de preparo...</p>
+        </div>
+
+        <section class="wait-metrics" aria-label="Estimativa de espera">
+            <div class="wait-metric-card">
+                <span class="wait-metric-label">Status Atual</span>
+                <strong class="wait-metric-value" id="metric-status" style="font-size: 1.2rem;">...</strong>
+            </div>
+            <div class="wait-metric-card">
+                <span class="wait-metric-label">Posição na Fila</span>
+                <strong class="wait-metric-value" id="metric-position">-</strong>
+            </div>
+            <div class="wait-metric-card">
+                <span class="wait-metric-label">Tempo Estimado</span>
+                <strong class="wait-metric-value" id="metric-wait">-</strong>
+            </div>
+        </section>
+
+        <section class="status-stepper" id="status-stepper" aria-label="Etapas do pedido" aria-live="polite"></section>
+
+        <section class="confirmation-card" aria-labelledby="tracking-items-title">
+            <h2 id="tracking-items-title">Resumo do Pedido</h2>
+            <div id="tracking-items-list"></div>
+            <div class="flex-between" style="margin-top: 16px; border-top: 1px solid #333; padding-top: 12px;">
+                <strong>Total:</strong>
+                <strong style="color: #ff8533;" id="tracking-total">R$ 0,00</strong>
+            </div>
+            <p style="margin-top: 12px; color: #d4d4d4;">
+                <strong>Entrega:</strong> <span id="tracking-address">...</span>
+            </p>
+        </section>
+
+        <div id="tracking-error" class="form-error" role="alert" aria-live="polite" style="margin-top: 12px;"></div>
+
+        <div class="tracking-actions">
+            <button type="button" id="refresh-status-btn" class="btn-outline w-100">
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar Agora
+            </button>
+            <button type="button" id="demo-advance-btn" class="btn-primary w-100">
+                Avançar Etapa (Demo)
+            </button>
+            <a href="confirmation.html" id="receipt-link" class="btn-primary w-100" hidden>
+                Ver Recibo Final
+            </a>
+        </div>
+    </main>
+
+    <script type="module" src="/src/tracking.ts"></script>
+</body>
+
+</html>

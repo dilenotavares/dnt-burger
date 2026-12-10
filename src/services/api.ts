@@ -1,4 +1,4 @@
-import { AuthResponse, User } from '../types';
+import { AuthResponse, OrderStatusCode, OrderWaitStatus, QueueSummary, User } from '../types';
 
 const API_URL =
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_URL || '/api';
@@ -92,6 +92,53 @@ export async function getOrder(orderId: number | string): Promise<any> {
         return data;
     }
     throw new Error(data.message || 'Pedido não encontrado.');
+}
+
+export async function getQueueSummary(): Promise<QueueSummary> {
+    const response = await fetch(`${API_URL}/queue/summary`);
+    const data = await parseJsonSafe(response);
+    if (response.ok) {
+        return data as QueueSummary;
+    }
+    throw new Error(data.message || 'Erro ao consultar fila.');
+}
+
+export async function getOrderWaitStatus(orderId: number | string): Promise<OrderWaitStatus> {
+    const token = localStorage.getItem('user_token');
+    if (!token) throw new Error('Usuário não autenticado.');
+
+    const response = await fetch(`${API_URL}/orders/${orderId}/wait-status`, {
+        headers: {
+            'x-access-token': token
+        }
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok) {
+        return data as OrderWaitStatus;
+    }
+    throw new Error(data.message || 'Erro ao carregar status da fila.');
+}
+
+export async function advanceOrderStatus(
+    orderId: number | string,
+    statusCode: OrderStatusCode
+): Promise<OrderWaitStatus> {
+    const token = localStorage.getItem('user_token');
+    if (!token) throw new Error('Usuário não autenticado.');
+
+    const response = await fetch(`${API_URL}/orders/${orderId}/status`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-access-token': token
+        },
+        body: JSON.stringify({ status_code: statusCode })
+    });
+    const data = await parseJsonSafe(response);
+    if (response.ok) {
+        return data as OrderWaitStatus;
+    }
+    throw new Error(data.message || 'Erro ao atualizar etapa do pedido.');
 }
 
 export function getCurrentUser(): User | null {

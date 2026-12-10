@@ -33,6 +33,7 @@ export default defineConfig(({ mode }) => {
           bebidas: path.resolve(__dirname, 'bebidas.html'),
           burgers: path.resolve(__dirname, 'burgers.html'),
           checkout: path.resolve(__dirname, 'checkout.html'),
+          tracking: path.resolve(__dirname, 'tracking.html'),
           confirmation: path.resolve(__dirname, 'confirmation.html'),
           login: path.resolve(__dirname, 'login.html'),
           register: path.resolve(__dirname, 'register.html'),

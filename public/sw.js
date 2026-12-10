@@ -7,6 +7,7 @@ const APP_SHELL = [
   '/login.html',
   '/register.html',
   '/checkout.html',
+  '/tracking.html',
   '/confirmation.html',
   '/manifest.webmanifest',
   '/assets/favicon.icon',
